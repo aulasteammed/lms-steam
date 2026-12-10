@@ -46,11 +46,6 @@ const guestRoutes = [
     href: "/search",
   },
   {
-    icon: MapPinned,
-    label: "Trayectoria",
-    href: "/trayectoria",
-  },
-  {
     icon: BookOpen,
     label: "Blog",
     href: "/blog",
@@ -77,11 +72,6 @@ const authenticatedRoutes = [
     icon: Search,
     label: "Explorar cursos",
     href: "/search",
-  },
-  {
-    icon: MapPinned,
-    label: "Trayectoria",
-    href: "/trayectoria",
   },
   {
     icon: BookOpen,
