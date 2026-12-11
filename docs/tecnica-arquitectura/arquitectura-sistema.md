@@ -44,7 +44,7 @@ flowchart LR
 ## 4. Flujo principal de operación
 
 1. El usuario navega las páginas públicas o inicia sesión con Clerk.
-2. `middleware.ts` deja pasar las rutas públicas y exige sesión en las demás.
+2. `middleware.ts` exige sesión en las páginas privadas y en la API que no es pública; el resto de rutas pasa sin sesión.
 3. Las páginas de servidor leen la base con Prisma o con las funciones de `actions/` y `lib/`.
 4. Los formularios llaman a las rutas de `app/api/` (cursos, evaluaciones, blog, eventos) o a las acciones de servidor (Trayectoria).
 5. Los archivos se suben desde el navegador a UploadThing; la base guarda sus URLs.
@@ -63,6 +63,7 @@ flowchart LR
 | `(public)/certificate/verify/` | Verificación pública de constancias, sin el layout principal |
 | `api/` | Route Handlers (ver [api.md](api.md)) |
 | `layout.tsx`, `robots.ts`, `sitemap.ts` | Layout raíz, metadatos y archivos para buscadores |
+| `not-found.tsx`, `_components/mapache-404/` | Página 404 a pantalla completa, sin menú: escena del mapache horizontal en pantallas apaisadas y vertical en pantallas verticales. Sus imágenes están en `public/404/` |
 
 Los componentes propios de cada página están en carpetas `_components/` junto a ella.
 
@@ -78,7 +79,7 @@ Los componentes propios de cada página están en carpetas `_components/` junto 
 | `prisma/` | Esquema y documentación de datos |
 | `content/` | Texto de la portada del mapa de Trayectoria |
 | `scripts/` | Scripts de datos (`seed.ts`, `migrate-course-categories.ts`) |
-| `public/` | Imágenes, logo, firma de constancias, imagen para compartir y worker de PDF.js |
+| `public/` | Imágenes, logo, firma de constancias, imagen para compartir, worker de PDF.js e ilustraciones de la página 404 (`404/`) |
 
 ## 6. Documentación por módulo
 

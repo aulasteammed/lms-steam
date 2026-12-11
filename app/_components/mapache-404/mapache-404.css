@@ -1,0 +1,435 @@
+/* Página 404 del mapache. Todo va dentro de .mapache404 para no afectar al resto del sitio.
+   .pc es la escena panorámica y .movil la vertical; se muestra una u otra según la orientación. */
+
+.mapache404 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #121a27;
+  color: #f1ebe0;
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+/* Mismo fondo detrás de la página, para que al estirarla en el celular no aparezca el blanco del sitio. */
+html:has(.mapache404),
+body:has(.mapache404) {
+  background: #121a27;
+}
+
+.mapache404 * {
+  box-sizing: border-box;
+}
+
+.mapache404 figure {
+  position: relative;
+  margin: 0;
+}
+
+.mapache404 .movil {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .mapache404 .pc {
+    display: none;
+  }
+
+  .mapache404 .movil {
+    display: block;
+  }
+}
+
+/* ---------- Común a las dos escenas ---------- */
+
+.mapache404 .scene {
+  position: relative;
+  overflow: hidden;
+  background: #131b29;
+}
+
+.mapache404 .scene img,
+.mapache404 .scene canvas,
+.mapache404 .scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.mapache404 .scene img {
+  object-fit: fill;
+}
+
+.mapache404 .scene canvas {
+  z-index: 1;
+}
+
+.mapache404 .scene svg {
+  z-index: 2;
+}
+
+/* Guirnalda con el 404 */
+.mapache404 .error-garland {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  filter: drop-shadow(2px 3px 1px #080605a0);
+  pointer-events: none;
+}
+
+.mapache404 .scene .error-garland img {
+  position: static;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+/* Consola del portátil */
+.mapache404 .console {
+  opacity: 0;
+  transition: opacity 210ms ease-out;
+}
+
+.mapache404 .scene.opening .console {
+  opacity: 1;
+}
+
+.mapache404 .console text {
+  font: 700 25px ui-monospace, monospace;
+  fill: #b5d6a7;
+}
+
+.mapache404 .console .line2,
+.mapache404 .console .line3 {
+  opacity: 0;
+}
+
+.mapache404 .scene.second .line2,
+.mapache404 .scene.third .line3 {
+  opacity: 1;
+}
+
+.mapache404 .console .line3 {
+  fill: #f3c681;
+}
+
+.mapache404 .cursor {
+  fill: #f3c681;
+}
+
+.mapache404 .opening .cursor {
+  animation: mapache404-cursor 0.78s steps(1, end) infinite;
+}
+
+.mapache404 .second .first-caret,
+.mapache404 .console .second-caret,
+.mapache404 .third .second-caret {
+  display: none;
+}
+
+.mapache404 .second:not(.third) .second-caret {
+  display: inline;
+}
+
+@keyframes mapache404-cursor {
+  50% {
+    opacity: 0.18;
+  }
+}
+
+/* Burbuja: «En mi computador sí funcionaba…» */
+.mapache404 figcaption {
+  position: absolute;
+  z-index: 3;
+  aspect-ratio: 1983 / 793;
+  margin: 0;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 1px #080a1080);
+}
+
+.mapache404 figcaption .bubble-asset {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mapache404 figcaption .bubble-lettering {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mapache404 .bubble-lettering text,
+.mapache404 .note-label text {
+  font-family: var(--font-bangers), "Comic Sans MS", cursive;
+  letter-spacing: 0.04em;
+}
+
+.mapache404 .js-ready figcaption {
+  opacity: 0;
+  transform: translate(-3px, 5px) scale(0.93);
+  transform-origin: 14% 88%;
+  transition: opacity 135ms ease-out, transform 190ms cubic-bezier(0.2, 0.8, 0.3, 1.15);
+}
+
+.mapache404 .js-ready figcaption.show {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Papelito que lleva al inicio */
+.mapache404 .scene .paper-link {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  aspect-ratio: 3;
+  text-decoration: none;
+  color: #3a261b;
+  isolation: isolate;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 2px #07090dcc);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.mapache404 .paper-link::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #070a13c9, transparent 70%);
+  inset: 65% -4% -8% -5%;
+  transform: skewX(-18deg);
+}
+
+.mapache404 .scene .paper-link .note-asset {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: -1;
+  filter: brightness(0.87) saturate(0.83);
+}
+
+.mapache404 .scene .paper-link .note-label {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: visible;
+}
+
+.mapache404 .scene .paper-link:hover {
+  filter: drop-shadow(0 5px 3px #07090dcc) brightness(1.11);
+}
+
+.mapache404 .paper-link:focus-visible {
+  outline: 2px solid #ffedaa;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Luces de la ventana y del árbol */
+.mapache404 .scene .holiday-lights {
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.mapache404 .holiday-lights .pulse {
+  opacity: var(--low);
+  animation: mapache404-glow var(--period) ease-in-out var(--offset) infinite both;
+}
+
+@keyframes mapache404-glow {
+  0%,
+  100% {
+    opacity: var(--low);
+  }
+  36% {
+    opacity: var(--high);
+  }
+  57% {
+    opacity: var(--mid);
+  }
+}
+
+@media (max-width: 600px) {
+  .mapache404 .scene .paper-link {
+    min-width: 44px;
+  }
+
+  .mapache404 .scene .paper-link .note-asset,
+  .mapache404 .scene .paper-link .note-label {
+    height: auto;
+    align-self: center;
+  }
+}
+
+/* ---------- Escena de PC (panorámica) ---------- */
+
+/* La panorámica llena el alto y puede pasarse del ancho; los costados se recortan. */
+.mapache404 .pc {
+  flex: none;
+  width: min(233.252vh, 132vw);
+  width: min(233.252dvh, 132vw);
+  aspect-ratio: 1915 / 821;
+}
+
+.mapache404 .pc .panorama-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Franja de la panorámica que corresponde a la ilustración original; las capas animadas
+   conservan sus coordenadas dentro de ella. */
+.mapache404 .pc .anchors {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 13.785901%;
+  width: 76.176502%;
+}
+
+.mapache404 .pc .scene {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.mapache404 .pc .error-garland {
+  left: 21.6%;
+  top: 0;
+  width: 20.7%;
+}
+
+.mapache404 .pc figcaption {
+  top: 7%;
+  right: 5%;
+  width: 39%;
+}
+
+/* El papelito se corre con el recorte para quedar siempre dentro de la pantalla. */
+.mapache404 .pc .scene .paper-link {
+  right: clamp(-11%, calc(52.36% - 47.8vw), 12%);
+  bottom: 2.35%;
+  width: 20.5%;
+  transform: rotate(-3deg) skewX(-5deg);
+}
+
+.mapache404 .pc .scene .paper-link:hover {
+  transform: translateY(-1px) rotate(-3deg) skewX(-5deg);
+}
+
+@media (max-width: 600px) {
+  .mapache404 .pc .error-garland {
+    left: 23.8%;
+    width: 22%;
+    top: -1.5%;
+  }
+
+  .mapache404 .pc figcaption {
+    top: 6%;
+    right: 3%;
+    width: 42%;
+  }
+
+  .mapache404 .pc .scene .paper-link {
+    right: 6%;
+    bottom: 1.4%;
+    width: 33%;
+    max-width: 138px;
+  }
+}
+
+/* ---------- Escena vertical (celular) ---------- */
+
+.mapache404 .movil {
+  width: min(100%, 44.9733vh);
+  width: min(100%, 44.9733dvh);
+}
+
+.mapache404 .movil .scene {
+  aspect-ratio: 841 / 1870;
+}
+
+.mapache404 .movil .error-garland {
+  left: 47%;
+  top: 0;
+  width: 40%;
+}
+
+.mapache404 .movil figcaption {
+  top: 17.3%;
+  right: 7%;
+  width: 67%;
+  filter: drop-shadow(1px 2px 1px #080c14bd);
+}
+
+.mapache404 .movil figcaption .bubble-asset {
+  transform: rotate(-13deg);
+  transform-origin: 60% 41%;
+  filter: brightness(0.885) saturate(0.76) drop-shadow(0 1px 0 #72819156);
+}
+
+.mapache404 .movil figcaption .bubble-lettering {
+  transform: rotate(-7deg);
+  transform-origin: 60% 41%;
+}
+
+.mapache404 .movil .scene .paper-link {
+  right: 5%;
+  bottom: 5.8%;
+  width: 49%;
+  transform: rotate(-5deg) skewX(-4deg);
+}
+
+.mapache404 .movil .scene .paper-link:hover {
+  transform: translateY(-1px) rotate(-5deg) skewX(-4deg);
+}
+
+.mapache404 .movil .console text {
+  font-size: 29px;
+  fill: #c1dfac;
+}
+
+.mapache404 .movil .console .line3 {
+  fill: #e6d7ac;
+}
+
+/* 404 en el monitor: aparece cuando la consola termina de buscar. */
+.mapache404 .movil .monitor-error {
+  font: 800 120px ui-monospace, monospace;
+  fill: #ffe2a0;
+  text-shadow: 0 0 9px #ffc6636e;
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+
+.mapache404 .movil .opening .monitor-error {
+  opacity: 0;
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mapache404 *,
+  .mapache404 *::before,
+  .mapache404 *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

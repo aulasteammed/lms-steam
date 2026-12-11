@@ -25,7 +25,14 @@ Para asignar el profesor se pone su `userId` de Clerk (formato `user_...`) en `N
 
 ## 3. Rutas públicas
 
-`middleware.ts` usa `clerkMiddleware`. Las rutas de esta lista no requieren sesión; todas las demás exigen sesión (`auth.protect()`).
+`middleware.ts` usa `clerkMiddleware` y exige sesión (`auth.protect()`) en:
+
+- Las páginas privadas (`isPrivatePage`): `/courses`, `/mycourses` y `/teacher`, con sus subrutas.
+- Las rutas de `/api` que no están en la lista pública.
+
+Las demás rutas pasan sin sesión. Por eso una dirección que no existe muestra la página 404 aunque el visitante no haya iniciado sesión. Una página privada nueva fuera de esos tres prefijos se agrega a `isPrivatePage`.
+
+Rutas públicas (`isPublicRoute`), que también usa la sección de buscadores:
 
 | Páginas | API |
 |---------|-----|

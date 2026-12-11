@@ -18,12 +18,22 @@ const isPublicRoute = createRouteMatcher([
   '/certificate/verify/:path*',
 ]);
 
+// Páginas que exigen sesión. Una ruta que no existe no entra aquí, así que quien no
+// ha iniciado sesión ve la página 404 en lugar de la de inicio de sesión.
+// Una página privada nueva fuera de estos prefijos debe agregarse a esta lista.
+const isPrivatePage = createRouteMatcher([
+  '/courses(.*)',
+  '/mycourses(.*)',
+  '/teacher(.*)',
+]);
+
+const isApiRoute = createRouteMatcher(['/api(.*)', '/trpc(.*)']);
 
 const CRAWLER_UA =
   /googlebot|google-inspectiontool|googleother|storebot-google|bingbot|duckduckbot|yandex|baiduspider|slurp|applebot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|slackbot/i
 
 const clerkHandler = clerkMiddleware(async (auth, request) => {
-  if (!isPublicRoute(request)) {
+  if (isPrivatePage(request) || (isApiRoute(request) && !isPublicRoute(request))) {
     await auth.protect()
   }
 })
